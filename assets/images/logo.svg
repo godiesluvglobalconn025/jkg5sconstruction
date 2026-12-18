@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 100" fill="none" role="img" aria-label="JKG5S Construction Company Ltd Logo">
+  <defs>
+    <linearGradient id="jkgBlue" x1="0" y1="0" x2="120" y2="100" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0EA5E9"/>
+      <stop offset="100%" stop-color="#0369A1"/>
+    </linearGradient>
+    <linearGradient id="jkgNavy" x1="20" y1="10" x2="100" y2="90" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1E3A8A"/>
+      <stop offset="100%" stop-color="#09122C"/>
+    </linearGradient>
+  </defs>
+  <!-- Sweeping Blue Architectural Swoosh -->
+  <path d="M16 74C8 84 18 96 42 93C66 90 92 78 106 60C90 73 64 83 41 84C23 85 18 78 22 70C27 59 42 46 60 35C36 47 22 61 16 74Z" fill="url(#jkgBlue)"/>
+  <!-- Tall Commercial Building Left -->
+  <path d="M40 52V22L56 12V48" stroke="url(#jkgNavy)" stroke-width="3.5" stroke-linejoin="round" fill="#FFFFFF"/>
+  <path d="M56 12L62 15V48" stroke="url(#jkgBlue)" stroke-width="3" stroke-linejoin="round"/>
+  <!-- Tall Commercial Tower Right -->
+  <path d="M62 46V16L78 24V52" stroke="url(#jkgNavy)" stroke-width="3.5" stroke-linejoin="round" fill="#F0F9FF"/>
+  <line x1="67" y1="25" x2="67" y2="45" stroke="#0284C7" stroke-width="2"/>
+  <line x1="72" y1="27" x2="72" y2="47" stroke="#0284C7" stroke-width="2"/>
+  <!-- Pitched Residential Roof -->
+  <path d="M27 62L55 42L83 62" stroke="url(#jkgNavy)" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M71 42L96 58" stroke="url(#jkgBlue)" stroke-width="4" stroke-linecap="round"/>
+  <!-- Four-pane Window -->
+  <rect x="49" y="57" width="12" height="12" rx="1" fill="url(#jkgNavy)"/>
+  <line x1="55" y1="57" x2="55" y2="69" stroke="#FFFFFF" stroke-width="1.8"/>
+  <line x1="49" y1="63" x2="61" y2="63" stroke="#FFFFFF" stroke-width="1.8"/>
+</svg>
