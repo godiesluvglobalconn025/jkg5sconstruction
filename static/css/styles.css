@@ -1725,3 +1725,269 @@ a.topbar__item:hover {
     padding: 14px;
   }
 }
+
+
+/* ==========================================================================
+   Wide Featured Service Card (e.g. 7th Real Estate Card) & Real Estate Band
+   ========================================================================== */
+@media (min-width: 1081px) {
+  .service-card--wide {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: 0.95fr 1.05fr;
+  }
+  .service-card--wide .service-card__media {
+    height: 100%;
+    min-height: 260px;
+  }
+  .service-card--wide .service-card__body {
+    padding: 32px 36px;
+    justify-content: center;
+  }
+  .service-card--wide .service-card__title {
+    font-size: 1.45rem;
+  }
+}
+
+.realestate-band {
+  background: linear-gradient(180deg, #ffffff 0%, #f0f6ff 100%);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.realestate-top {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 48px;
+  align-items: center;
+  margin-bottom: 44px;
+}
+
+.realestate-media {
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+  border: 1px solid var(--border);
+  aspect-ratio: 4 / 3;
+  position: relative;
+}
+
+.realestate-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.realestate-media__badge {
+  position: absolute;
+  bottom: 16px;
+  left: 16px;
+  background: rgba(9, 18, 44, 0.9);
+  color: var(--amber-400);
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 8px 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.realestate-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 22px;
+}
+
+.re-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  box-shadow: var(--shadow-xs);
+  transition: transform 0.22s var(--ease), border-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.re-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--blue-500);
+  box-shadow: var(--shadow-md);
+}
+
+.re-card__tag {
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--blue-600);
+  background: var(--blue-50);
+  padding: 4px 10px;
+  border-radius: 999px;
+  width: fit-content;
+}
+
+.re-card__title {
+  font-size: 1.08rem;
+  font-weight: 700;
+}
+
+.re-card__desc {
+  font-size: 0.91rem;
+  color: var(--text-muted);
+  flex: 1;
+}
+
+.re-card__loc {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--navy-800);
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+}
+
+/* ==========================================================================
+   Itemized Service Picker (Contact Us Page)
+   ========================================================================== */
+.itemized-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.itemized-count {
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--blue-700);
+  background: var(--blue-50);
+  border: 1px solid #bae6fd;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.itemized-services-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.service-pick {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 14px 16px;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface-alt);
+  cursor: pointer;
+  transition: border-color 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.service-pick:hover {
+  border-color: var(--blue-500);
+  background: #f8fbff;
+}
+
+.service-pick input[type="checkbox"] {
+  width: 19px;
+  height: 19px;
+  margin-top: 2px;
+  accent-color: var(--blue-600);
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.service-pick:has(input:checked),
+.service-pick.is-selected {
+  border-color: var(--blue-600);
+  background: var(--blue-50);
+  box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.1);
+}
+
+.service-pick__body {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.service-pick__title-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.service-pick__num {
+  font-family: var(--font-display);
+  font-size: 0.74rem;
+  font-weight: 800;
+  color: var(--amber-500);
+  background: var(--navy-950);
+  padding: 2px 7px;
+  border-radius: 4px;
+}
+
+.service-pick__name {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.96rem;
+  color: var(--navy-950);
+}
+
+.service-pick__desc {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  line-height: 1.45;
+}
+
+.form-error--visible {
+  display: block;
+}
+
+.form-status__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.form-status__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-display);
+  font-size: 0.82rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #dcfce7;
+  color: #14532d;
+  border: 1px solid #86efac;
+}
+
+@media (max-width: 1080px) {
+  .realestate-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 900px) {
+  .realestate-top {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .realestate-grid {
+    grid-template-columns: 1fr;
+  }
+}

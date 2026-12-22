@@ -1,0 +1,220 @@
+{% extends 'website/base.html' %}
+{% load static %}
+
+{% block title %}About Us | JKG5S Construction Company Ltd{% endblock %}
+{% block meta_description %}Learn about JKG5S Construction Company Ltd — our story, vision, mission, core values, real estate solutions, and commitment to quality construction across Bauchi, Jos, and Nigeria.{% endblock %}
+{% block og_title %}About Us | JKG5S Construction Company Ltd{% endblock %}
+{% block og_description %}Discover JKG5S Construction Company Ltd — our vision, mission, five core values (Quality, Integrity, Safety, Timeliness, Client Satisfaction), and commitment to building for a better Nigeria.{% endblock %}
+{% block twitter_title %}About Us | JKG5S Construction Company Ltd{% endblock %}
+
+{% block content %}
+<!-- Page Hero -->
+<section class="page-hero">
+  <div class="container page-hero__inner">
+    <div class="breadcrumb">
+      <a href="{% url 'website:home' %}">Home</a>
+      <span aria-hidden="true">/</span>
+      <span>About Us</span>
+    </div>
+    <h1 class="page-hero__title">About JKG5S Construction Company Ltd</h1>
+    <p class="page-hero__lead">
+      An indigenous construction, real estate, and general supply company rooted in Bauchi and Plateau States — delivering strength, beauty, and functionality in every structure.
+    </p>
+  </div>
+</section>
+
+<!-- Who We Are -->
+<section class="section">
+  <div class="container split-grid">
+    <div class="copy-stack reveal">
+      <span class="section-eyebrow">Who We Are</span>
+      <h2 class="section-title">Building Communities With Integrity &amp; Engineering Discipline</h2>
+      <p>
+        <strong>JKG5S Construction Company Ltd</strong> is a growing indigenous construction and real estate company based in Bauchi, Bauchi State, with our Head Office located in Jos, Plateau State, Nigeria.
+      </p>
+      <p>
+        We specialize in the planning, construction, renovation, and supervision of residential, commercial, and public buildings, real estate development and property services, as well as civil engineering works. Since our establishment, we have been committed to delivering projects that combine strength, beauty, and functionality.
+      </p>
+      <p>
+        At JKG5S, we believe that every structure we build is a reflection of our reputation. That is why we work with skilled engineers, builders, and craftsmen, use quality materials, and follow proper building standards on every site.
+      </p>
+      <div style="margin-top: 10px;">
+        <a class="btn btn--primary" href="{% url 'website:contact' %}#quote">Schedule a Free Site Visit</a>
+      </div>
+    </div>
+
+    <div class="split-media reveal">
+      <div class="split-media__frame">
+        <img src="{% static 'images/about-team.jpg' %}" alt="JKG5S Construction engineers inspecting site plans">
+      </div>
+      <div class="split-media__card">
+        <div class="split-media__card-label">Our Motto</div>
+        <div class="split-media__card-text">{{ company.motto }}</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Our Vision & Mission -->
+<section class="section section--alt">
+  <div class="container">
+    <div class="section-header section-header--center reveal">
+      <span class="section-eyebrow">Purpose &amp; Direction</span>
+      <h2 class="section-title">Our Vision &amp; Mission</h2>
+      <p class="section-lead">
+        Guided by long-term trust and disciplined project execution for homes, businesses, real estate developments, and public institutions across Nigeria.
+      </p>
+    </div>
+
+    <div class="vm-grid">
+      <article class="vm-card reveal">
+        <div class="vm-card__icon">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+        </div>
+        <h3 class="vm-card__title">Our Vision</h3>
+        <p class="vm-card__text">
+          To be one of the most trusted and respected construction companies in Nigeria, known for delivering durable, innovative, and affordable structures that stand the test of time and transform communities.
+        </p>
+      </article>
+
+      <article class="vm-card vm-card--amber reveal">
+        <div class="vm-card__icon">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+        </div>
+        <h3 class="vm-card__title">Our Mission</h3>
+        <p class="vm-card__text">
+          To deliver quality building and civil engineering projects on time and within budget, using skilled professionals, quality materials, and modern technology, while maintaining safety, integrity, and client satisfaction in every project.
+        </p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- Our Core Values -->
+<section class="section" id="values">
+  <div class="container">
+    <div class="section-header section-header--center reveal">
+      <span class="section-eyebrow">What Drives Us</span>
+      <h2 class="section-title">Our Core Values</h2>
+      <p class="section-lead">
+        Five non-negotiable principles that govern every material we source, every foundation we pour, and every relationship we build.
+      </p>
+    </div>
+
+    <div class="values-grid">
+      <article class="value-card reveal">
+        <span class="value-card__num">01</span>
+        <h3 class="value-card__title">Quality</h3>
+        <p class="value-card__desc">We never compromise on materials and workmanship.</p>
+      </article>
+
+      <article class="value-card reveal">
+        <span class="value-card__num">02</span>
+        <h3 class="value-card__title">Integrity</h3>
+        <p class="value-card__desc">We do what we promise, with honesty and transparency.</p>
+      </article>
+
+      <article class="value-card reveal">
+        <span class="value-card__num">03</span>
+        <h3 class="value-card__title">Safety</h3>
+        <p class="value-card__desc">We protect our workers, clients, and the public on every site.</p>
+      </article>
+
+      <article class="value-card reveal">
+        <span class="value-card__num">04</span>
+        <h3 class="value-card__title">Timeliness</h3>
+        <p class="value-card__desc">We deliver every project on schedule.</p>
+      </article>
+
+      <article class="value-card reveal">
+        <span class="value-card__num">05</span>
+        <h3 class="value-card__title">Client Satisfaction</h3>
+        <p class="value-card__desc">Our clients&rsquo; success is our success.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- How We Deliver Projects -->
+<section class="section section--alt">
+  <div class="container">
+    <div class="section-header section-header--center reveal">
+      <span class="section-eyebrow">Our Approach</span>
+      <h2 class="section-title">How We Deliver Every Project</h2>
+      <p class="section-lead">
+        Whether a private duplex, housing estate, commercial plaza, road drainage, or borehole installation, our structured workflow protects your budget and timeline.
+      </p>
+    </div>
+
+    <div class="process-grid">
+      <article class="process-step reveal">
+        <div class="process-step__num">01</div>
+        <h3 class="process-step__title">Free Site Visit &amp; Consultation</h3>
+        <p class="process-step__desc">We inspect your site, listen to your requirements, and evaluate soil, access, and technical scope.</p>
+      </article>
+      <article class="process-step reveal">
+        <div class="process-step__num">02</div>
+        <h3 class="process-step__title">Plans &amp; Honest Quotation</h3>
+        <p class="process-step__desc">We assist with architectural &amp; building plans, approval guidance, and transparent itemized costing.</p>
+      </article>
+      <article class="process-step reveal">
+        <div class="process-step__num">03</div>
+        <h3 class="process-step__title">Construction &amp; Supervision</h3>
+        <p class="process-step__desc">Skilled engineers and craftsmen execute with verified materials and strict site safety standards.</p>
+      </article>
+      <article class="process-step reveal">
+        <div class="process-step__num">04</div>
+        <h3 class="process-step__title">Quality Handover &amp; Support</h3>
+        <p class="process-step__desc">On-time completion, thorough inspection, and dependable after-project support.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- Our Commitment & Why Choose JKG5S -->
+<section class="section section--navy">
+  <div class="container why-grid">
+    <div class="reveal">
+      <span class="section-eyebrow">Our Commitment</span>
+      <h2 class="section-title">Building For a Better Nigeria</h2>
+      <p class="section-lead" style="margin-bottom: 24px;">
+        We are committed to building with quality, trust, and excellence for a better Nigeria. Every project, big or small, receives the same level of care, supervision, and dedication.
+      </p>
+      <a class="btn btn--primary" href="{% url 'website:contact' %}#quote">Start Your Project With Us</a>
+    </div>
+
+    <div class="why-list reveal">
+      <div class="why-item">
+        <div class="why-item__icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+        <div class="why-item__text">Quality materials and workmanship</div>
+      </div>
+      <div class="why-item">
+        <div class="why-item__icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+        <div class="why-item__text">Experienced and dedicated team</div>
+      </div>
+      <div class="why-item">
+        <div class="why-item__icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+        <div class="why-item__text">On-time delivery and honest pricing</div>
+      </div>
+      <div class="why-item">
+        <div class="why-item__icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+        <div class="why-item__text">Strict safety standards on all sites</div>
+      </div>
+      <div class="why-item">
+        <div class="why-item__icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+        <div class="why-item__text">After-project support and client satisfaction</div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

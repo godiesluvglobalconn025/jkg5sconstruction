@@ -1,0 +1,220 @@
+{% extends 'website/base.html' %}
+{% load static %}
+
+{% block title %}Contact Us | JKG5S Construction Company Ltd{% endblock %}
+{% block meta_description %}Contact JKG5S Construction Company Ltd in Jos and Bauchi for a free site visit and quotation.{% endblock %}
+{% block og_title %}Contact Us | JKG5S Construction Company Ltd{% endblock %}
+{% block og_description %}Reach JKG5S Construction Company Ltd in Jos and Bauchi for construction, real estate, and supply inquiries.{% endblock %}
+{% block twitter_title %}Contact Us | JKG5S Construction Company Ltd{% endblock %}
+
+{% block content %}
+<!-- Minimal Page Header -->
+<section class="page-hero" style="padding-block: 48px;">
+  <div class="container page-hero__inner">
+    <div class="breadcrumb">
+      <a href="{% url 'website:home' %}">Home</a>
+      <span aria-hidden="true">/</span>
+      <span>Contact Us</span>
+    </div>
+    <h1 class="page-hero__title">Contact Us</h1>
+    <p class="page-hero__lead">
+      Request a free site visit, quotation, or real estate consultation.
+    </p>
+  </div>
+</section>
+
+<!-- Contact Details & Form -->
+<section class="section" id="quote" style="padding-block: 64px;">
+  <div class="container contact-layout">
+    <!-- Left Column: Concise Contact Directory -->
+    <div class="contact-cards reveal">
+      <div class="contact-card">
+        <div class="contact-card__icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        </div>
+        <div>
+          <div class="contact-card__label">Phone &amp; WhatsApp</div>
+          <div class="contact-links" style="margin-top: 6px;">
+            <a class="contact-chip" href="tel:+2348050939972">{{ company.phone_primary }}</a>
+            <a class="contact-chip" href="tel:+2348030761782">{{ company.phone_secondary }}</a>
+            <a class="contact-chip contact-chip--wa" href="{{ company.whatsapp_primary_url }}" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-card">
+        <div class="contact-card__icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+        </div>
+        <div>
+          <div class="contact-card__label">Email</div>
+          <div class="contact-links" style="margin-top: 6px;">
+            <a class="contact-chip" href="mailto:{{ company.email }}">{{ company.email }}</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-card">
+        <div class="contact-card__icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+        </div>
+        <div>
+          <div class="contact-card__label">Jos Head Office</div>
+          <p class="contact-card__text">{{ company.head_office }}</p>
+        </div>
+      </div>
+
+      <div class="contact-card">
+        <div class="contact-card__icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+        </div>
+        <div>
+          <div class="contact-card__label">Bauchi Branch Office</div>
+          <p class="contact-card__text">{{ company.branch_office }}</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Column: Minimalistic Form -->
+    <div class="form-panel reveal">
+      <h2 class="form-panel__title">Send a Message</h2>
+      <p class="form-panel__sub">Select a service and share your project details.</p>
+
+      {% if submitted_inquiry %}
+        <div class="form-status is-visible" id="formStatus" role="status" aria-live="polite" style="margin-top: 0; margin-bottom: 22px;">
+          <div class="form-status__meta">
+            <span class="form-status__badge">Ref: {{ submitted_inquiry.reference_code }}</span>
+          </div>
+          <div class="form-status__title">Message received, {{ submitted_inquiry.full_name }}.</div>
+          <p class="form-status__desc">
+            Service:
+            {% for svc in submitted_inquiry.services.all %}
+              <strong>{{ svc.name }}</strong>{% if not forloop.last %}, {% endif %}
+            {% endfor %}
+            &bull; We will reach out via {{ submitted_inquiry.get_preferred_contact_display }}.
+          </p>
+          <div class="form-status__actions">
+            <a class="btn btn--whatsapp" href="{{ whatsapp_share_url }}" target="_blank" rel="noopener noreferrer">Send via WhatsApp</a>
+            <a class="btn btn--navy" href="{{ email_share_url }}">Send via Email</a>
+          </div>
+        </div>
+      {% endif %}
+
+      <form id="quoteForm" method="post" action="{% url 'website:contact' %}#quote" novalidate>
+        {% csrf_token %}
+
+        <div class="form-grid">
+          <div class="form-field {% if form.full_name.errors %}has-error{% endif %}">
+            <label class="form-label" for="{{ form.full_name.id_for_label }}">Full Name <span>*</span></label>
+            {{ form.full_name }}
+            {% if form.full_name.errors %}
+              <span class="form-error form-error--visible">{{ form.full_name.errors|striptags }}</span>
+            {% endif %}
+          </div>
+
+          <div class="form-field {% if form.phone.errors %}has-error{% endif %}">
+            <label class="form-label" for="{{ form.phone.id_for_label }}">Phone / WhatsApp <span>*</span></label>
+            {{ form.phone }}
+            {% if form.phone.errors %}
+              <span class="form-error form-error--visible">{{ form.phone.errors|striptags }}</span>
+            {% endif %}
+          </div>
+
+          <div class="form-field {% if form.email.errors %}has-error{% endif %}">
+            <label class="form-label" for="{{ form.email.id_for_label }}">Email</label>
+            {{ form.email }}
+            {% if form.email.errors %}
+              <span class="form-error form-error--visible">{{ form.email.errors|striptags }}</span>
+            {% endif %}
+          </div>
+
+          <div class="form-field {% if form.project_location.errors %}has-error{% endif %}">
+            <label class="form-label" for="{{ form.project_location.id_for_label }}">Location <span>*</span></label>
+            {{ form.project_location }}
+            {% if form.project_location.errors %}
+              <span class="form-error form-error--visible">{{ form.project_location.errors|striptags }}</span>
+            {% endif %}
+          </div>
+
+          <div class="form-field {% if form.service.errors %}has-error{% endif %}">
+            <label class="form-label" for="{{ form.service.id_for_label }}">Service Needed <span>*</span></label>
+            {{ form.service }}
+            {% if form.service.errors %}
+              <span class="form-error form-error--visible">{{ form.service.errors|striptags }}</span>
+            {% endif %}
+          </div>
+
+          <div class="form-field {% if form.preferred_contact.errors %}has-error{% endif %}">
+            <label class="form-label" for="{{ form.preferred_contact.id_for_label }}">Preferred Contact <span>*</span></label>
+            {{ form.preferred_contact }}
+            {% if form.preferred_contact.errors %}
+              <span class="form-error form-error--visible">{{ form.preferred_contact.errors|striptags }}</span>
+            {% endif %}
+          </div>
+
+          <div class="form-field form-field--full {% if form.message.errors %}has-error{% endif %}">
+            <label class="form-label" for="{{ form.message.id_for_label }}">Message <span>*</span></label>
+            {{ form.message }}
+            {% if form.message.errors %}
+              <span class="form-error form-error--visible">{{ form.message.errors|striptags }}</span>
+            {% endif %}
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button class="btn btn--primary" type="submit">
+            Send Message
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- Compact Office Map Switcher -->
+<section class="section section--alt" style="padding-block: 56px;">
+  <div class="container">
+    <div class="office-tabs" role="tablist" aria-label="Office Locations">
+      <button class="office-tab is-active" type="button" role="tab" aria-selected="true" data-office-tab="jos">
+        Jos Head Office
+      </button>
+      <button class="office-tab" type="button" role="tab" aria-selected="false" data-office-tab="bauchi">
+        Bauchi Branch Office
+      </button>
+    </div>
+
+    <div class="office-panel is-active" data-office-panel="jos" role="tabpanel">
+      <div class="office-panel__info">
+        <span class="section-eyebrow" style="margin-bottom: 2px;">Head Office</span>
+        <h3>Dogon Dutse, Jos</h3>
+        <p style="color: var(--text-secondary);">{{ company.head_office }}</p>
+        <div>
+          <a class="btn btn--outline-dark" href="https://www.google.com/maps/search/?api=1&query=Dogon+Dutse+Jos+Plateau+State+Nigeria" target="_blank" rel="noopener noreferrer">
+            Get Directions
+          </a>
+        </div>
+      </div>
+      <div class="office-panel__map">
+        <iframe title="Map showing Dogon Dutse, Jos, Plateau State" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=Dogon%20Dutse%20Jos%20Plateau%20State%20Nigeria&t=&z=14&ie=UTF8&iwloc=&output=embed"></iframe>
+      </div>
+    </div>
+
+    <div class="office-panel" data-office-panel="bauchi" role="tabpanel">
+      <div class="office-panel__info">
+        <span class="section-eyebrow" style="margin-bottom: 2px;">Branch Office</span>
+        <h3>Ahmadu Bello Way, Bauchi</h3>
+        <p style="color: var(--text-secondary);">{{ company.branch_office }}</p>
+        <div>
+          <a class="btn btn--outline-dark" href="https://www.google.com/maps/search/?api=1&query=Ahmadu+Bello+Way+Bauchi+Nigeria" target="_blank" rel="noopener noreferrer">
+            Get Directions
+          </a>
+        </div>
+      </div>
+      <div class="office-panel__map">
+        <iframe title="Map showing Ahmadu Bello Way, Bauchi, Bauchi State" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=Ahmadu%20Bello%20Way%20Bauchi%20Nigeria&t=&z=14&ie=UTF8&iwloc=&output=embed"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
