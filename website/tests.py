@@ -1,6 +1,7 @@
-from django.test import TestCase
+from django.test import Client, TestCase
 from django.urls import reverse
 from django.utils.html import escape
+import re
 from .models import ContactInquiry, RealEstateOffering, Service
 
 
@@ -72,3 +73,29 @@ class WebsiteTests(TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertEqual(ContactInquiry.objects.count(), 0)
         self.assertContains(response, 'Please select a service.')
+
+    def test_contact_form_enforced_csrf_and_no_cache_headers(self):
+        csrf_client = Client(enforce_csrf_checks=True)
+        get_resp = csrf_client.get(reverse('website:contact'))
+        self.assertEqual(get_resp.status_code, 200)
+        self.assertIn('no-store', get_resp.headers.get('Cache-Control', ''))
+        match = re.search(r'name="csrfmiddlewaretoken" value="([^"]+)"', get_resp.content.decode())
+        self.assertIsNotNone(match)
+
+        svc = Service.objects.get(slug='building-construction')
+        post_resp = csrf_client.post(
+            reverse('website:contact'),
+            data={
+                'csrfmiddlewaretoken': match.group(1),
+                'full_name': 'Chinedu Okafor',
+                'phone': '08050939972',
+                'email': '',
+                'project_location': 'Jos',
+                'preferred_contact': ContactInquiry.CONTACT_PHONE,
+                'service': svc.pk,
+                'message': 'CSRF check test.',
+            },
+            follow=True,
+        )
+        self.assertEqual(post_resp.status_code, 200)
+        self.assertEqual(ContactInquiry.objects.count(), 1)

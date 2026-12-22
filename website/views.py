@@ -1,5 +1,7 @@
 from urllib.parse import quote
 from django.shortcuts import redirect, render
+from django.views.decorators.cache import never_cache
+from django.views.decorators.csrf import ensure_csrf_cookie
 from .forms import ContactInquiryForm
 from .models import ContactInquiry, RealEstateOffering, Service
 
@@ -22,6 +24,8 @@ def about(request):
     })
 
 
+@never_cache
+@ensure_csrf_cookie
 def contact(request):
     """Minimalistic Contact Us page with itemized service dropdown and DB storage."""
     services = Service.objects.filter(is_active=True)
