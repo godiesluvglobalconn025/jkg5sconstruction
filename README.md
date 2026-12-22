@@ -25,9 +25,9 @@ python manage.py runserver
 ```
 
 ## Deploying to Vercel
-This repository includes `vercel.json`, `build_files.sh`, and `jkg5s_project/wsgi.py` configured for Vercel.
+Vercel CLI natively detects Django (`manage.py`, `requirements.txt`, and `pyproject.toml`), installs dependencies with `uv`, and automatically runs `collectstatic` using `STATIC_ROOT`.
 
-1. Import the GitHub repository in **Vercel → Add New → Project**.
+1. Import the GitHub repository in **Vercel → Add New → Project** (Framework Preset: **Other** / **Django**, no custom build command needed).
 2. Add these **Environment Variables** in Vercel Project Settings for persistent production storage:
    - `DJANGO_SECRET_KEY`: strong random secret string
    - `DJANGO_DEBUG`: `False`
