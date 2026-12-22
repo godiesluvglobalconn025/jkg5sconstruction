@@ -1,2 +1,0 @@
-[tool.vercel]
-entrypoint = "jkg5s_project.wsgi:application"
